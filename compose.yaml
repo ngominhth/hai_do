@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    environment:
+      DB_HOST: db
+      DB_NAME: marine
+      DB_USER: marine
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      AIS_URL: ${AIS_URL:-}
+      DEPTH_URL: ${DEPTH_URL:-}
+    expose: ['80']
+    volumes:
+      - /data/nvmtech-marine/charts:/var/www/html/charts:ro
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: marine
+      MYSQL_USER: marine
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD}
+    volumes:
+      - /data/nvmtech-marine/mysql:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
