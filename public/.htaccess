@@ -1,0 +1,3 @@
+<FilesMatch "^(grid\.bin|grid\.json)$">
+Require all denied
+</FilesMatch>

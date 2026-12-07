@@ -26,3 +26,9 @@ Kiểm tra đăng ký, đăng nhập, cách ly điểm cá giữa hai tài kho�
 Giữ nguyên compose.yaml, DB_PASSWORD, DB_ROOT_PASSWORD và các bind mount. Sao lưu MySQL trước khi cập nhật. Chép đè public/ vào repo hiện tại, commit và push, Redeploy trên Coolify. Không chạy down -v hoặc xóa /data/nvmtech-marine/mysql. Domain hiện tại haido.mediawinwin.info giữ nguyên. Nếu giao diện cũ còn xuất hiện, tải lại trang sau khi service worker mới kích hoạt.
 
 2.0 bổ sung giao diện toàn màn hình, HUD GPS, hướng GPS (không phải la bàn từ), chế độ đêm, tuyến thủ công và đo hải lý. AIS và độ sâu vẫn cần AIS_URL và DEPTH_URL hợp lệ; offline chỉ cache tile cục bộ đã truy cập. Không dùng để điều hướng hoặc tránh va chạm. Không có Flutter native, dữ liệu ENC hay GEBCO đi kèm.
+
+## V3 – cập nhật haido.mediawinwin.info
+Giữ nguyên compose, biến môi trường, thư mục mysql. Sao lưu database trước. Sao chép toàn bộ mã nguồn V3 (không ghi đè .env), git add ., commit, push, Redeploy Coolify.
+
+### GEBCO
+Tải GeoTIFF elevation từ https://www.gebco.net/ (chọn vùng 102–118 E, 6–24 N hoặc raster toàn cầu). Giải nén nếu là ZIP. Chép GeoTIFF và thư mục scripts lên chính máy Ubuntu chạy container. Chạy `sudo bash scripts/build-depth.sh /duong/dan/gebco.tif 'GEBCO phiên bản đã tải'`. Hoặc dùng `sudo bash scripts/download-depth.sh 'URL HTTPS trực tiếp tới GeoTIFF' 'GEBCO phiên bản đã tải'`. Không dùng URL trang HTML hay ZIP. Cần dung lượng đĩa và Internet để cài GDAL. Script tạo tile XYZ zoom 5–10, lưới truy vấn và metadata. Bấm Độ sâu, chạm bản đồ để xem giá trị ước tính. Zoom cao chỉ phóng đại dữ liệu gốc. Không phải ENC, không dùng điều hướng. Không tải hàng loạt OSM/Esri. Offline chỉ cache tile nội bộ đã xem; chưa có tải theo vùng. AIS vẫn cần API cấu hình. PWA không phải Flutter native. Chưa chạy thử GDAL trên dữ liệu thật.
