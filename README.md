@@ -41,3 +41,6 @@ Keep existing MySQL and GEBCO volumes. Create `/data/nvmtech-marine/enc/processe
 
 ## 5.1 Boating Edition
 Thanh công cụ thu gọn, kế hoạch tuyến thủ công (NM, thời gian, nhiên liệu, phương vị), lưu tuyến và điểm trên thiết bị, nhập GPX tối đa 5 MB, xuất tuyến GPX. Dữ liệu mới lưu localStorage, không đồng bộ tài khoản. GPX nhiều tuyến/đoạn được gộp; không dùng để điều hướng. Không có tự động tìm luồng an toàn, sonar, thủy triều hoặc đồng bộ plotter. Giữ nguyên volume và cấu hình ENC/GEBCO. Kiểm thử trình duyệt sau deploy.
+
+## V6.0 Navigation (thử nghiệm)
+Giữ nguyên compose và dữ liệu. Nút Đi biển: tạo tuyến thủ công >=2 điểm, bật GPS, bắt đầu, xác nhận chuyển điểm, kết thúc. GPS phải mới trong 15 giây và sai số <=100 m. ETA theo tốc độ hiện tại, lệch tuyến tính khoảng cách tới đoạn đang chọn. Neo và MOB chỉ là hỗ trợ cục bộ; không gửi SOS. Âm thanh và giữ màn hình phụ thuộc trình duyệt; không chạy nền đáng tin cậy. Chỉ hướng Bắc, không xoay bản đồ. Chuyến tối đa 20.000 điểm, lưu bản cuối trên thiết bị; nút lưu tài khoản tạo bảng nav_trips nếu quyền DB cho phép, không tự gửi vị trí. Danh sách máy chủ chỉ xem tóm tắt. Offline giữ cơ chế GEBCO V4, không có ENC offline hay kiểm tra tuyến an toàn. Không dùng làm phương tiện điều hướng duy nhất. Kiểm thử trên bờ trước, không dùng thử nghiệm để quyết định an toàn trên biển.
