@@ -8,7 +8,7 @@ OUT=/data/nvmtech-marine/charts
 mkdir -p "$OUT"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 # GEBCO geographic elevation, negative below sea level. Vietnam and adjacent waters.
-gdalwarp -overwrite -t_srs EPSG:4326 -te 102 6 118 24 -tr 0.0041666667 0.0041666667 -r near -dstnodata -99999 "$SRC" "$TMP/grid.tif"
+gdalwarp -overwrite -ot Float32 -t_srs EPSG:4326 -te 102 6 118 24 -tr 0.0041666667 0.0041666667 -r near -dstnodata -99999 "$SRC" "$TMP/grid.tif"
 cat > "$TMP/colors.txt" <<'COL'
 -11000 12 45 100 255
 -4000 25 75 150 255
