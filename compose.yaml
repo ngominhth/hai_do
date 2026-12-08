@@ -7,9 +7,13 @@ services:
       DB_USER: marine
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
       AIS_URL: ${AIS_URL:-}
+      ENC_WMS_URL: ${ENC_WMS_URL:-}
+      ENC_WMS_LAYERS: ${ENC_WMS_LAYERS:-}
+      ENC_WMS_ATTRIBUTION: ${ENC_WMS_ATTRIBUTION:-}
       DEPTH_URL: ${DEPTH_URL:-}
     expose: ['80']
     volumes:
+      - /data/nvmtech-marine/enc/processed:/var/lib/marine-enc:ro
       - /data/nvmtech-marine/charts:/var/www/html/charts:ro
   db:
     image: mysql:8.4
